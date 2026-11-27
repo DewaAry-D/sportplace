@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "./theme.css";
+@import "./utilities.css";
+@import "./admin.css";
+@import "./base.css";
+
+/* Pola garis diagonal untuk state Blocked/Maintenance sesuai Desain System Bagian I §10 */
+.pattern-diagonal-blocked {
+    background: repeating-linear-gradient(
+        -45deg,
+        #fef3c7,
+        #fef3c7 8px,
+        #fde68a 8px,
+        #fde68a 16px
+    );
+}
+
+/* Tabular nums untuk harga, jam, dan angka tabel */
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Sembunyikan scrollbar visual (tanda scroll / panah geser) pada container */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none; /* IE dan Edge */
+    scrollbar-width: none; /* Firefox */
+}
