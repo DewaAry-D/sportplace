@@ -11,6 +11,8 @@ use App\Http\Controllers\Mitra\NotificationController;
 use App\Http\Controllers\Mitra\OnboardingController;
 use App\Http\Controllers\Mitra\OrderController;
 use App\Http\Controllers\Mitra\PricingController;
+use App\Http\Controllers\Mitra\ProfileController as MitraProfileController;
+use App\Http\Controllers\Mitra\ReportController as MitraReportController;
 use App\Http\Controllers\Mitra\ScheduleController;
 use App\Http\Controllers\Mitra\VenueController;
 use App\Http\Controllers\Mitra\WithdrawalController;
@@ -25,7 +27,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\ListingModerationController;
 use App\Http\Controllers\Admin\MitraVerificationController;
 use App\Http\Controllers\Admin\TransactionController;
-use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\Admin\CommissionController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
@@ -178,11 +180,14 @@ Route::middleware(['auth', 'role:mitra'])->prefix('mitra')->name('mitra.')->grou
         Route::post('/pesanan-bulk-complete', [OrderController::class, 'bulkComplete'])->name('orders.bulk-complete');
 
         // MTR-11: Laporan Pendapatan Mitra (FR-REPORT-002)
-        Route::get('/laporan', [ReportController::class, 'index'])->name('reports.index');
-        Route::get('/laporan/export', [ReportController::class, 'exportCsv'])->name('reports.export');
+        Route::get('/laporan', [MitraReportController::class, 'index'])->name('reports.index');
+        Route::get('/laporan/export', [MitraReportController::class, 'exportCsv'])->name('reports.export');
 
         // MTR-13 / FR-FIN-003: Penarikan Dana Mitra (Wallet & Withdrawal)
         Route::get('/penarikan', [WithdrawalController::class, 'index'])->name('withdrawals.index');
+
+        // Profil & Legalitas Mitra
+        Route::get('/profil', [MitraProfileController::class, 'index'])->name('profile.index');
     });
 });
 
@@ -223,9 +228,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     });
 
     Route::prefix('laporan')->name('laporan.')->middleware('can:view-reports')->group(function () {
-        Route::get('/', [ReportController::class, 'index'])->name('index');
+        Route::get('/', [AdminReportController::class, 'index'])->name('index');
         // POST: mengekspor mencatat audit dan mengirim data pribadi, jadi harus lewat CSRF, bukan tautan biasa.
-        Route::post('/unduh', [ReportController::class, 'download'])->middleware('throttle:10,1')->name('download');
+        Route::post('/unduh', [AdminReportController::class, 'download'])->middleware('throttle:10,1')->name('download');
     });
 
     Route::prefix('komisi')->name('komisi.')->middleware('can:manage-commission')->group(function () {
